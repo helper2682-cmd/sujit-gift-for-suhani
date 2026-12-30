@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A little something for Suhani 🎀</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="fx"></canvas><div id="sky"></div>
+<main id="lock" class="screen"><div class="card"><div class="bow">🎀</div>
+<h1>Something Special Is Waiting For You, Suhani 🎀</h1>
+<div id="count"><p><b id="d">--</b>days</p><p><b id="h">--</b>hours</p><p><b id="m">--</b>minutes</p><p><b id="s">--</b>seconds</p></div>
+<p class="hand">Opens at 12:00 AM IST, 1 January 2027</p></div></main>
+<div id="app"></div>
+<template id="surprise">
+<section class="screen"><h1 class="glow">HAPPY NEW YEAR 2027, SUHANI! ❤️</h1><p class="hand">a tiny gift from Sujit, just for you</p><button data-go="gift">Open your surprise 🎁</button></section>
+<section class="screen" id="gift" hidden><p class="hand">Someone has a little surprise for you... 👀</p><button class="env" id="env1" aria-label="Open the envelope"><i></i><span>Hiii Suhani! 🌷</span><b>🎀</b></button>
+<div class="card" id="note" hidden><p class="hand">Before the big letter, here are some little pieces of memories. Ready? 🥹</p><button data-go="memories">See the memories 📸</button></div></section>
+<section id="memories" hidden><h2>Our memory scrapbook</h2><div id="grid"></div><button data-go="post">There's a letter for you 💌</button></section>
+<section class="screen" id="post" hidden><p class="hand">Tap to open, miss ma'am</p><button class="env" id="env2" aria-label="Open the letter"><i></i><span>For Suhani</span><b>💗</b></button>
+<button id="skip" hidden>Show the full letter</button><article id="letter" hidden></article><button id="last" hidden>One last thing... click here 👀</button>
+<div class="card glow" id="secret" hidden><p>You're stuck with my bakwaas for another year. 😭❤️</p><p>No refunds, no cancellation, no escape. XD</p><p>Happy New Year 2027, Suhani! 🥹✨</p><p>— Sujit</p></div></section>
+</template>
+<div id="player" hidden><button id="play" aria-label="Play or pause">▶️</button><button id="mute" aria-label="Mute or unmute">🔊</button></div>
+<audio id="song" src="music/song.mp3" loop preload="auto"></audio>
+<script src="script.js"></script></body></html>
