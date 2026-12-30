@@ -22,7 +22,7 @@ const LETTER = [
  ['– Sujit ❤️',1]];
 
 const $ = s => document.querySelector(s);
-const TARGET = Date.parse('2027-01-01T00:00:00+05:30');
+const TARGET = Date.parse('2026-12-29T00:00:00+05:30');
 
 // ---- clock: server time when hosted, device time as fallback ----
 let base = Date.now(), mark = performance.now(), synced = false, open = false;
