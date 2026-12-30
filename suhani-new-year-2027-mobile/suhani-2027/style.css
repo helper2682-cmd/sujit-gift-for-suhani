@@ -1,0 +1,56 @@
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{min-height:100vh;font-family:Quicksand,sans-serif,"Apple Color Emoji","Noto Color Emoji";color:#7a3354;text-align:center;background:linear-gradient(160deg,#ffe0ec,#fff8f1 45%,#eee3ff);background-attachment:fixed;overflow-x:hidden}
+#fx,#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#fx{z-index:9}#sky{overflow:hidden;z-index:0}
+#sky span{position:absolute;top:-8%;animation:fall linear infinite;opacity:.6}
+@keyframes fall{to{transform:translate(8vw,115vh) rotate(300deg)}}
+main,#app{position:relative;z-index:1}
+section{padding:60px 18px}
+.screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:40px 18px}
+h1,h2{font-family:'Playfair Display',serif,"Apple Color Emoji","Noto Color Emoji";font-style:italic;color:#c23b73;line-height:1.2}
+h1{font-size:clamp(2rem,7vw,3.8rem);max-width:14em}h2{font-size:2.1rem;margin-bottom:34px}
+.hand{font-family:Caveat,cursive,"Apple Color Emoji","Noto Color Emoji";font-size:1.6rem}
+.glow{text-shadow:0 0 18px #ff9fc6}
+.card{background:#ffffffa6;backdrop-filter:blur(10px);border:1px solid #fff;border-radius:28px;padding:30px 20px;max-width:620px;box-shadow:0 18px 50px #d76a9a33;display:flex;flex-direction:column;align-items:center;gap:18px}
+.bow{font-size:3rem}
+#count{display:flex;gap:8px}#count p{background:#fff;border-radius:18px;padding:12px 4px;width:72px;font-size:.75rem}#count b{display:block;font-size:2rem;color:#d94f87;font-variant-numeric:tabular-nums}
+button{font:700 1rem Quicksand,sans-serif,"Apple Color Emoji","Noto Color Emoji";color:#6d1f45;background:linear-gradient(#ffc4da,#ff9fc2);border:2px solid #fff;border-radius:99px;padding:13px 24px;cursor:pointer;box-shadow:0 8px 20px #e06a9a55}
+button:focus-visible{outline:3px solid #8f5ccb}
+.env{position:relative;width:min(300px,82vw);height:190px;margin:60px 0 10px;padding:0;border-radius:14px;background:#ffb3cf;perspective:700px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -8px}}
+.env i{position:absolute;inset:0 0 auto;height:110px;background:#ff99bd;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.7s;z-index:3}
+.env span{position:absolute;inset:18px 20px;background:#fffaf3;border-radius:10px;font:700 1.8rem Caveat,cursive,"Apple Color Emoji","Noto Color Emoji";padding-top:20px;transition:.8s .5s;z-index:1}
+.env::after{content:'';position:absolute;inset:0;background:#ffc2d9;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);border-radius:14px;z-index:2}
+.env b{position:absolute;left:50%;top:82px;translate:-50%;font-size:2.4rem;z-index:4;transition:.3s}
+.env.open{animation:none}.env.open i{transform:rotateX(180deg);z-index:0}.env.open span{transform:translateY(-85px)}.env.open b{opacity:0}
+#grid{columns:3 250px;column-gap:28px;max-width:940px;margin:0 auto 30px}
+figure{position:relative;break-inside:avoid;background:#fff;padding:12px 12px 100px;border:6px solid #ffd3e3;border-radius:14px;margin:12px 0 30px;box-shadow:0 14px 30px #c6578633;rotate:-1.5deg;opacity:0;translate:0 30px;transition:.7s}
+figure:nth-child(even){rotate:1.5deg}figure.in{opacity:1;translate:0}
+figure::before{content:'';position:absolute;top:-16px;left:35%;width:30%;height:24px;background:#d9c6ffcc;rotate:-3deg}
+figure>img:first-child{display:block;width:100%;height:auto}
+figcaption{position:absolute;left:12px;right:96px;bottom:14px;height:72px;display:grid;place-items:center;font:700 1.25rem/1.1 Caveat,cursive,"Apple Color Emoji","Noto Color Emoji"}
+.sticker{position:absolute;right:6px;bottom:6px;width:88px;mix-blend-mode:multiply;scale:0}
+.in .sticker{animation:pop .7s .4s forwards}
+@keyframes pop{70%{scale:1.25}100%{scale:1}}
+#letter{background:repeating-linear-gradient(#fffaf5 0 31px,#ffdce8 31px 32px);border:10px solid #ffc2d9;border-radius:20px;padding:30px 20px;max-width:640px;width:100%;text-align:left;font:500 1.4rem/32px Caveat,cursive,"Apple Color Emoji","Noto Color Emoji"}
+#letter p{margin-bottom:32px;min-height:32px}
+#player{position:fixed;right:10px;bottom:10px;z-index:10;display:flex;gap:6px}#player button{padding:8px 14px;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){#sky{display:none}.env{animation:none}}
+
+/* ===== phones ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:#fff0f5;min-height:100svh;overflow-wrap:break-word}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,#ffe0ec,#fff8f1 45%,#eee3ff)}
+.card{backdrop-filter:none;background:#ffffffd9;width:100%}
+.screen{min-height:100vh;min-height:100svh}
+section,.screen{padding:calc(40px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(1.8rem,8.5vw,3.8rem)}h2{font-size:clamp(1.6rem,7.5vw,2.1rem)}
+button{min-height:52px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.env{width:min(300px,86vw);flex:none;margin:100px auto 10px}
+#count{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}#count p{width:auto}
+#grid{columns:1;max-width:440px}
+@media(min-width:700px){#grid{columns:2;max-width:940px}}
+#letter{padding:30px 16px;font-size:1.45rem}
+#secret{font-size:1.1rem;line-height:1.6}
+#player{left:0;right:0;bottom:0;justify-content:center;gap:12px;padding:6px 0 calc(6px + env(safe-area-inset-bottom));background:#fff3f8f2}
+#player button{width:56px;min-height:44px;padding:0;font-size:1.1rem}
