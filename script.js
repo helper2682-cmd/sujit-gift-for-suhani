@@ -37,8 +37,8 @@ async function sync(){
   } catch {}
 }
 // testing works only on your own computer
-const local = ['localhost','127.0.0.1',''].includes(location.hostname);
-const test = local && new URLSearchParams(location.search).get('test');
+
+const test =new URLSearchParams(location.search).get('test');
 
 function tick(){
   if (open) return;
